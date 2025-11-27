@@ -1,0 +1,117 @@
+rder-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            background: #3a6cf4;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2d52be;
+        }
+
+        .post {
+            background: #eef3ff;
+            padding: 15px;
+            border-left: 5px solid #3a6cf4;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>TripTales</h1>
+        <p>Share your travel stories!</p>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <!-- STORY FORM SECTION -->
+        <section class="form-section">
+            <h2>Write Your Story</h2>
+
+            <form id="postForm">
+                <label>Title:</label>
+                <input type="text" id="title">
+
+                <label>Story:</label>
+                <textarea id="story"></textarea>
+
+                <button type="submit">Post Story</button>
+            </form>
+        </section>
+
+        <!-- POSTS SECTION -->
+        <section class="posts-section">
+            <h2>Posted Stories</h2>
+            <div id="posts"></div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer style="text-align:center; padding:15px; background:#ddd;">
+        © 2025 TripTales – Simple Travel Blog
+    </footer>
+
+    <!-- JAVASCRIPT INSIDE SAME FILE -->
+    <script>
+        const form = document.getElementById("postForm");
+        const titleInput = document.getElementById("title");
+        const storyInput = document.getElementById("story");
+        const postsBox = document.getElementById("posts");
+
+        // When user submits the form
+        form.addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            let title = titleInput.value.trim();
+            let story = storyInput.value.trim();
+
+            // Validation
+            if (title === "" || story === "") {
+                alert("Please fill both Title and Story fields!");
+                return;
+            }
+
+            // Create a post box
+            let post = document.createElement("article");
+            post.className = "post";
+            post.innerHTML = `
+                <h3>${title}</h3>
+                <p>${story}</p>
+            `;
+
+            // Add the post to the page
+            postsBox.appendChild(post);
+
+            // Clear inputs
+            titleInput.value = "";
+            storyInput.value = "";
+        });
+    </script>
+
+</body>
+</html>
